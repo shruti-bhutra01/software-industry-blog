@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# TechInsights - Software Industry Blog
 
-First, run the development server:
+TechInsights is a responsive single-page blog website
+focused on software development, technology and
+software industry insights.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Modern and responsive user interface
+- Single-page navigation
+- Software industry blog articles
+- Interactive Read More and Read Less functionality
+- Article categories
+- Smooth scrolling
+- Mobile-friendly design
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Technologies Used
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js
+- React
+- JavaScript
+- HTML
+- CSS
+- Git and GitHub
 
-## Learn More
+## How to Run the Project
 
-To learn more about Next.js, take a look at the following resources:
+1. Clone the repository:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   git clone https://github.com/shruti-bhutra01/software-industry-blog.git
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. Open the project folder:
 
-## Deploy on Vercel
+   cd software-industry-blog
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. Install dependencies:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   npm install
+
+4. Start the development server:
+
+   npm run dev
+
+5. Open http://localhost:3000 in your browser.
+
+## Project Type
+
+Frontend-only single-page website.
+No database or backend is required.
+
+## Author
+
+Shruti Bhutra
