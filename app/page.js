@@ -158,6 +158,7 @@ export default function Home() {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
+  const timer = setTimeout(() => {
     try {
       const theme = localStorage.getItem("tech-theme");
       const saved = localStorage.getItem("tech-bookmarks");
@@ -172,11 +173,14 @@ export default function Home() {
         }
       }
     } catch {
-      // The website still works if storage is unavailable.
+      // Storage is unavailable.
     }
 
     setLoaded(true);
-  }, []);
+  }, 0);
+
+  return () => clearTimeout(timer);
+}, []);
 
   useEffect(() => {
     if (!loaded) return;
@@ -322,13 +326,13 @@ export default function Home() {
             <div className="code-content">
               <p><b>const</b> developer = {"{"}</p>
               <p> &nbsp; curiosity: <em>true</em>,</p>
-              <p> &nbsp; skills: <strong>"Growing"</strong>,</p>
-              <p> &nbsp; mindset: <strong>"Learn"</strong>,</p>
+              <p> &nbsp; skills: <strong>&quot;Growing&quot;</strong>,</p>
+              <p> &nbsp; mindset: <strong>&quot;Learn&quot;</strong>,</p>
               <p> &nbsp; innovation: <em>true</em></p>
               <p>{"}"};</p>
               <br />
               <p className="code-comment">
-                // Build something meaningful.
+  {"// Build something meaningful."}
               </p>
             </div>
           </div>
