@@ -1,0 +1,60 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+
+const navigation = [
+  ["Home", "/"], ["Blog", "/blog"], ["Docs", "/docs"],
+  ["Downloads", "/downloads"], ["Training", "/training"],
+];
+
+export default function SiteShell({ children }) {
+  const pathname = usePathname();
+  const [dark, setDark] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [menu, setMenu] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      try { setDark(localStorage.getItem("tech-theme") === "dark"); } catch {}
+      setReady(true);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
+  useEffect(() => {
+    if (ready) { try { localStorage.setItem("tech-theme", dark ? "dark" : "light"); } catch {} }
+  }, [dark, ready]);
+
+  return (
+    <div className={`site ${dark ? "dark" : ""}`}>
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <header className="navbar">
+        <div className="container nav-inner">
+          <Link href="/" className="logo" aria-label="Oktacon blog home" onClick={() => setMenu(false)}>
+            <span className="brand-mark" aria-hidden="true"><i/><i/><i/></span>
+            <span>Oktacon<span className="logo-light"> blog</span></span>
+          </Link>
+          <nav id="main-nav" className={menu ? "nav-open" : ""} aria-label="Main navigation">
+            {navigation.map(([label, href]) => {
+              const active = href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
+              return <Link key={href} href={href} aria-current={active ? "page" : undefined} onClick={() => setMenu(false)}>{label}</Link>;
+            })}
+          </nav>
+          <div className="nav-actions">
+            <button className="theme-toggle" onClick={() => setDark(v => !v)} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} title={dark ? "Light mode" : "Dark mode"}>{dark ? "☀" : "☾"}</button>
+            <button className="menu-button" aria-label="Toggle navigation" aria-expanded={menu} aria-controls="main-nav" onClick={() => setMenu(v => !v)}>☰</button>
+          </div>
+        </div>
+      </header>
+      <div className="page-content" id="main-content" tabIndex={-1}>{children}</div>
+      <footer className="footer">
+        <div className="container footer-inner">
+          <div><Link href="/" className="footer-brand">Oktacon <span>blog</span></Link><p>Developer resources and engineering insights.</p></div>
+          <nav className="footer-links" aria-label="Footer navigation">{navigation.slice(1).map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}</nav>
+          <small>© {new Date().getFullYear()} Oktacon. All rights reserved.</small>
+        </div>
+      </footer>
+    </div>
+  );
+}
