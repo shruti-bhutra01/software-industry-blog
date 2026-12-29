@@ -1,7 +1,7 @@
 :root {
   --navy: #12304A;
   --cyan: #00C2FF;
-  --max-width: 1376px;
+  --max-width: 1280px;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
