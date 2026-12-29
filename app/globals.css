@@ -308,3 +308,19 @@ select { padding: 10px 11px; background: var(--surface); border: 1px solid var(-
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+.logo img,
+.footer-brand img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+}
