@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -31,10 +32,20 @@ export default function SiteShell({ children }) {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="navbar">
         <div className="container nav-inner">
-          <Link href="/" className="logo" aria-label="Oktacon blog home" onClick={() => setMenu(false)}>
-            <span className="brand-mark" aria-hidden="true"><i/><i/><i/></span>
-            <span>Oktacon<span className="logo-light"> blog</span></span>
-          </Link>
+            <Link
+                href="/"
+                className="logo"
+                aria-label="Oktacon Blogs home"
+                onClick={() => setMenu(false)}
+              >
+                <Image
+                  src="/images/oktacon-logo.webp"
+                  alt="Oktacon Blogs"
+                  width={240}
+                  height={57}
+                  priority
+                />
+              </Link>
           <nav id="main-nav" className={menu ? "nav-open" : ""} aria-label="Main navigation">
             {navigation.map(([label, href]) => {
               const active = href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
@@ -50,7 +61,16 @@ export default function SiteShell({ children }) {
       <div className="page-content" id="main-content" tabIndex={-1}>{children}</div>
       <footer className="footer">
         <div className="container footer-inner">
-          <div><Link href="/" className="footer-brand">Oktacon <span>blog</span></Link><p>Developer resources and engineering insights.</p></div>
+          <div>
+            <Link href="/" className="footer-brand">
+              <Image
+                src="/images/oktacon-logo.webp"
+                alt="Oktacon Blogs"
+                width={200}
+                height={47}
+              />
+            </Link>
+            <p>Developer resources and engineering insights.</p></div>
           <nav className="footer-links" aria-label="Footer navigation">{navigation.slice(1).map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}</nav>
           <small>© {new Date().getFullYear()} Oktacon. All rights reserved.</small>
         </div>
