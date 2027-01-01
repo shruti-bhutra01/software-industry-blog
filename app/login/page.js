@@ -13,9 +13,14 @@ export default function LoginPage() {
   const router = useRouter();
 
   function handleSubmit(event) {
-    event.preventDefault();
-      router.push("/");
-  }
+  event.preventDefault();
+
+  localStorage.setItem("oktacon-demo-session", "true");
+
+  window.dispatchEvent(new Event("oktacon-auth-change"));
+
+  router.push("/");
+}
 
   function handleSocialLogin(provider) {
     setStatus(

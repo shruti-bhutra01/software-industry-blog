@@ -1,5 +1,6 @@
 import "./globals.css";
 import SiteShell from "./components/SiteShell";
+import ToastProvider from "./components/ToastProvider";
 
 const title = "Oktacon blog";
 const description = "Technical articles, practical tutorials, product documentation and developer training from Oktacon.";
@@ -38,7 +39,13 @@ export const metadata = {
     images: [{ url: shareImage, alt: "Oktacon blog" }],
   },
 };
-
 export default function RootLayout({ children }) {
-  return <html lang="en"><body><SiteShell>{children}</SiteShell></body></html>;
+  return (
+    <html lang="en">
+      <body>
+        <SiteShell>{children}</SiteShell>
+        <ToastProvider />
+      </body>
+    </html>
+  );
 }

@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -20,6 +19,24 @@ export default function SiteShell({ children }) {
   const [dark, setDark] = useState(false);
   const [ready, setReady] = useState(false);
   const [menu, setMenu] = useState(false);
+
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+useEffect(() => {
+  const checkLogin = () => {
+    setIsLoggedIn(
+      localStorage.getItem("oktacon-demo-session") === "true"
+    );
+  };
+
+  checkLogin();
+
+  window.addEventListener("oktacon-auth-change", checkLogin);
+
+  return () => {
+    window.removeEventListener("oktacon-auth-change", checkLogin);
+  };
+}, []);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -98,27 +115,47 @@ export default function SiteShell({ children }) {
               </nav>
 
               <div className="nav-actions">
-                <button
-                  className="theme-toggle"
-                  onClick={() => setDark((value) => !value)}
-                  aria-label={
-                    dark ? "Switch to light mode" : "Switch to dark mode"
-                  }
-                  title={dark ? "Light mode" : "Dark mode"}
-                >
-                  {dark ? "☀" : "◐"}
-                </button>
+  {isLoggedIn ? (
+    <button
+      className="auth-button"
+      onClick={() => {
+        localStorage.removeItem("oktacon-demo-session");
+        setIsLoggedIn(false);
+        setMenu(false);
+      }}
+    >
+      Logout
+    </button>
+  ) : (
+    <Link
+      href="/login"
+      className="auth-button"
+      onClick={() => setMenu(false)}
+    >
+      Login
+    </Link>
+  )}
 
-                <button
-                  className="menu-button"
-                  aria-label="Toggle navigation"
-                  aria-expanded={menu}
-                  aria-controls="main-nav"
-                  onClick={() => setMenu((value) => !value)}
-                >
-                  ☰
-                </button>
-              </div>
+  <button
+    className="theme-toggle"
+    onClick={() => setDark((value) => !value)}
+    aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+    title={dark ? "Light mode" : "Dark mode"}
+  >
+    {dark ? "☀" : "◐"}
+  </button>
+
+  <button
+    className="menu-button"
+    aria-label="Toggle navigation"
+    aria-expanded={menu}
+    aria-controls="main-nav"
+    onClick={() => setMenu((value) => !value)}
+  >
+    ☰
+  </button>
+</div>
+
             </div>
           </header>
 
@@ -158,4 +195,5 @@ export default function SiteShell({ children }) {
       )}
     </div>
   );
+  
 }
