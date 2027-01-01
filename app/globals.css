@@ -51,6 +51,28 @@ h1, h2, h3 { font-weight: 650; letter-spacing: -.035em; line-height: 1.14; }
 .nav-inner nav a:hover, .nav-inner nav a[aria-current] { color: var(--ink); }
 .nav-inner nav a[aria-current]::after { content: ""; position: absolute; bottom: -1px; height: 3px; left: 0; right: 0; background: var(--cyan); }
 .nav-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.auth-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 85px;
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid #00C2FF;
+  border-radius: 4px;
+  background: #12304A;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.auth-button:hover {
+  background: #087eaa;
+  border-color: #087eaa;
+}
 .theme-toggle, .menu-button { width: 36px; height: 36px; border: 1px solid var(--line); background: transparent; border-radius: 4px; font-size: 19px; line-height: 1; }
 .theme-toggle:hover, .menu-button:hover { background: var(--tint); border-color: var(--link); }
 .menu-button { display: none; }
@@ -323,4 +345,67 @@ select { padding: 10px 11px; background: var(--surface); border: 1px solid var(-
 .footer-brand {
   display: inline-flex;
   align-items: center;
+}
+
+/* Article action buttons */
+
+.article-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.article-actions button {
+  cursor: pointer;
+}
+
+/* Article code blocks */
+
+.code-block {
+  margin: 24px 0;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.code-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #1e293b;
+  font-size: 13px;
+  color: #e2e8f0;
+}
+
+.code-toolbar button {
+  background: transparent;
+  color: #e2e8f0;
+  border: 1px solid #475569;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.code-toolbar button:hover {
+  background: #334155;
+}
+
+.code-block pre {
+  margin: 0;
+  padding: 20px;
+  overflow-x: auto;
+  background: #0f172a;
+}
+
+.code-block code {
+  font-family: Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #e2e8f0;
 }
